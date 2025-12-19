@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Unit 146 | Staff Login</title>
+  <style>
+    body {
+      background: #0f172a;
+      font-family: monospace;
+      color: #38bdf8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 10px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 0 20px #0ea5e9;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background: #020617;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      border-radius: 5px;
+      text-align: center;
+      font-family: monospace;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    #error {
+      margin-top: 10px;
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-box">
+    <h2>UNIT 146 STAFF</h2>
+
+    <input type="text" id="username" placeholder="Staff ID">
+    <input type="password" id="password" placeholder="Access Key">
+
+    <button onclick="login()">Login</button>
+    <p id="error"></p>
+  </div>
+
+  <script>
+    // SIMPLE AUTH (demo level)
+    const STAFF = {
+      "bella_scarlet": "farishaz",
+      "ziya_luve07": "rainnight",
+      "buttersstar": "butterbalik1603",
+      "ellaestellya" : "kepalabapakkau",
+    };
+
+    function login() {
+      const u = document.getElementById("username").value.trim();
+      const p = document.getElementById("password").value.trim();
+      const error = document.getElementById("error");
+
+      if (STAFF[u] && STAFF[u] === p) {
+        sessionStorage.setItem("unit146_auth", "true");
+        sessionStorage.setItem("unit146_user", u);
+        window.location.href = "stuffunit146(2).html";
+      } else {
+        error.textContent = "Access denied.";
+      }
+    }
+  </script>
+</body>
+</html>
